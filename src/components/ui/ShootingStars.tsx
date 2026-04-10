@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { CYAN } from "../../data/static";
 
 interface Shot { id: number; top: number; left: number; angle: number; len: number; }
 

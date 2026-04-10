@@ -19,23 +19,15 @@ import { CYAN, PLASMA, GOLD } from "./data/static";
 export default function App() {
   const [scrollY,  setSY]   = useState(0);
   const [progress, setProg] = useState(0);
-  const [mouse,    setMouse]= useState({ x: 0, y: 0 });
-
   useEffect(() => {
     const onScroll = () => {
       setSY(window.scrollY);
       const max = document.body.scrollHeight - window.innerHeight;
       setProg(max > 0 ? (window.scrollY / max) * 100 : 0);
     };
-    const onMouse = (e: MouseEvent) => setMouse({
-      x: e.clientX / window.innerWidth  - 0.5,
-      y: e.clientY / window.innerHeight - 0.5,
-    });
     window.addEventListener("scroll",    onScroll, { passive: true });
-    window.addEventListener("mousemove", onMouse,  { passive: true });
     return () => {
       window.removeEventListener("scroll",    onScroll);
-      window.removeEventListener("mousemove", onMouse);
     };
   }, []);
 

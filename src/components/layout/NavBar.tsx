@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { CYAN, VOID, COMET } from "../../data/static";
-import { Container } from "../ui/Layout";
 
 interface Props { scrollY: number; }
 

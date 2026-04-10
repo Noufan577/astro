@@ -1,0 +1,52 @@
+/* ── Global CSS: reset, tokens, keyframes, scrollbar ── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --void:      #03030A;
+  --deep:      #050510;
+  --nebula:    #0A0A2E;
+  --cyan:      #00F5FF;
+  --gold:      #FFB700;
+  --plasma:    #8B5CF6;
+  --starwhite: #F0F4FF;
+  --comet:     #6B7A99;
+  --supernova: #FF4500;
+}
+
+html { overflow-x: hidden; cursor: none; scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--starwhite);
+  font-family: 'Exo 2', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(0,245,255,0.2); color: var(--cyan); }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.4); border-radius: 2px; }
+
+a, button, input { cursor: none !important; }
+
+/* ── Keyframes ── */
+@keyframes orbitSpin    { from { transform: rotate(0deg);   } to { transform: rotate(360deg);   } }
+@keyframes orbitSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg);     } }
+@keyframes signalBlink  { 0%,100% { opacity:0.3; } 50% { opacity:1; box-shadow: 0 0 8px var(--cyan); } }
+@keyframes bounceHint   { 0%,100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(9px); } }
+@keyframes shootStar    { 0% { opacity:0; transform:translateX(0); } 20% { opacity:1; } 100% { opacity:0; transform:translateX(-240px); } }
+@keyframes pulseGlow    { 0%,100% { opacity:0.55; } 50% { opacity:1; } }
+@keyframes fadeInUp     { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── Responsive helpers ── */
+@media (max-width: 768px) {
+  .hero-grid       { grid-template-columns: 1fr !important; }
+  .galaxy-col      { display: none !important; }
+  .nav-links       { display: none !important; }
+  .footer-grid     { grid-template-columns: 1fr !important; }
+  .stats-grid      { grid-template-columns: repeat(2,1fr) !important; }
+}
